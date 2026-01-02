@@ -1,0 +1,67 @@
+{
+    "intent": "review_accuracy",
+    "description": "审查文章的技术准确性和风险提示",
+    "category": "阶段3-质量审查",
+    "priority": 7,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "article_content"
+        ],
+        "properties": {
+            "article_content": {
+                "type": "string",
+                "description": "待审查的文章内容"
+            },
+            "technical_claims": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "需要验证的技术声明"
+            },
+            "data_sources": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "数据来源"
+            }
+        }
+    },
+    "example_prompt": "审查文章的技术准确性：1. 检查所有数字/数据是否准确 2. 验证技术细节（如端口号、配置项）3. 检查是否需要添加风险提示 4. 输出问题清单和修改建议",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "accuracy_issues": {
+                "type": "array",
+                "description": "准确性问题列表"
+            },
+            "risk_warnings_needed": {
+                "type": "array",
+                "description": "需要添加的风险提示"
+            },
+            "suggestions": {
+                "type": "array",
+                "description": "修改建议"
+            },
+            "overall_score": {
+                "type": "integer",
+                "description": "准确性评分 (1-10)"
+            }
+        }
+    },
+    "check_items": [
+        "数字数据是否有来源",
+        "代码配置是否可运行",
+        "链接是否有效",
+        "版本号是否最新",
+        "术语使用是否规范",
+        "是否需要免责声明"
+    ],
+    "risk_warning_templates": {
+        "商用警告": "⚠️ 注意：本文涉及的工具仅供学习研究，商用需自行评估风险。",
+        "数据时效": "📅 数据截止日期：{date}，请以官方最新信息为准。",
+        "免责声明": "💡 Use at your own risk. 作者不对任何损失负责。"
+    }
+}

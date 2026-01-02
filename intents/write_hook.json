@@ -1,0 +1,67 @@
+{
+    "intent": "write_hook",
+    "description": "撰写文章开篇 Hook，制造悬念吸引读者",
+    "category": "阶段2-内容生成",
+    "priority": 3,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "topic",
+            "hook_type"
+        ],
+        "properties": {
+            "topic": {
+                "type": "string",
+                "description": "文章主题"
+            },
+            "hook_type": {
+                "type": "enum",
+                "values": [
+                    "悬念",
+                    "反常识",
+                    "故事",
+                    "数据",
+                    "提问"
+                ],
+                "description": "Hook 类型"
+            },
+            "tone": {
+                "type": "string",
+                "default": "口语化",
+                "description": "语气风格"
+            },
+            "key_data": {
+                "type": "string",
+                "description": "关键数据（如有）"
+            }
+        }
+    },
+    "example_prompt": "为主题「{topic}」撰写一个「{hook_type}」类型的开篇 Hook。要求：1. 100-150字 2. 口语化表达 3. 第一句话必须抓眼球 4. 制造信息缺口引发好奇",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "hook_content": {
+                "type": "string",
+                "description": "Hook 正文内容"
+            },
+            "hook_analysis": {
+                "type": "string",
+                "description": "Hook 技巧分析"
+            }
+        }
+    },
+    "hook_templates": {
+        "悬念": "我发现了一个秘密，可能会改变你对{topic}的认知...",
+        "反常识": "你以为{常见认知}？错了，真相恰恰相反。",
+        "故事": "上周，我的一个朋友{故事开头}...",
+        "数据": "3小时，节省47%成本。这是我最近{topic}的战绩。",
+        "提问": "你有没有想过，为什么{反问}？"
+    },
+    "writing_rules": [
+        "第一句话 ≤15 字",
+        "使用具体数字",
+        "制造信息缺口",
+        "避免平铺直叙",
+        "口语化表达"
+    ]
+}

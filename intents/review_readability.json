@@ -1,0 +1,79 @@
+{
+    "intent": "review_readability",
+    "description": "审查文章的可读性，优化排版和表达",
+    "category": "阶段3-质量审查",
+    "priority": 8,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "article_content"
+        ],
+        "properties": {
+            "article_content": {
+                "type": "string",
+                "description": "待审查的文章内容"
+            },
+            "target_platform": {
+                "type": "enum",
+                "values": [
+                    "微信公众号",
+                    "知乎",
+                    "小红书",
+                    "头条号"
+                ],
+                "default": "微信公众号"
+            }
+        }
+    },
+    "example_prompt": "审查文章可读性：1. 检查每段是否 ≤3 句 2. 检查是否有足够的小标题分隔 3. 检查是否有口语化表达 4. 检查排版是否适合手机阅读 5. 输出优化建议",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "readability_issues": {
+                "type": "array",
+                "description": "可读性问题列表"
+            },
+            "paragraph_analysis": {
+                "type": "object",
+                "description": "段落分析结果"
+            },
+            "suggestions": {
+                "type": "array",
+                "description": "优化建议"
+            },
+            "readability_score": {
+                "type": "integer",
+                "description": "可读性评分 (1-10)"
+            }
+        }
+    },
+    "readability_rules": {
+        "paragraph_length": {
+            "rule": "每段 ≤3 句",
+            "reason": "手机屏幕小，长段落容易让人失去耐心"
+        },
+        "subheadings": {
+            "rule": "每 300-500 字添加一个小标题",
+            "reason": "便于扫读和定位"
+        },
+        "sentence_length": {
+            "rule": "每句 ≤30 字",
+            "reason": "长句增加理解负担"
+        },
+        "visual_breaks": {
+            "rule": "适当使用分隔线、引用块、列表",
+            "reason": "增加视觉呼吸感"
+        }
+    },
+    "platform_specific": {
+        "微信公众号": {
+            "line_spacing": "建议 1.75 倍",
+            "paragraph_spacing": "建议空一行",
+            "image_ratio": "建议 16:9"
+        },
+        "知乎": {
+            "引用格式": "使用 > 引用块",
+            "加粗强调": "关键词加粗"
+        }
+    }
+}

@@ -1,0 +1,113 @@
+{
+    "intent": "finalize_article",
+    "description": "整合所有章节，生成最终 Markdown 格式文章",
+    "category": "阶段4-整合输出",
+    "priority": 9,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "title",
+            "hook",
+            "problem",
+            "solution",
+            "cta"
+        ],
+        "properties": {
+            "title": {
+                "type": "string",
+                "description": "文章标题"
+            },
+            "hook": {
+                "type": "string",
+                "description": "开篇 Hook"
+            },
+            "problem": {
+                "type": "string",
+                "description": "问题章节"
+            },
+            "solution": {
+                "type": "string",
+                "description": "解决方案章节"
+            },
+            "cta": {
+                "type": "string",
+                "description": "行动号召"
+            },
+            "resources": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "资源链接"
+            },
+            "platform": {
+                "type": "string",
+                "default": "微信公众号"
+            }
+        }
+    },
+    "example_prompt": "整合文章各部分，生成最终 Markdown 文档。要求：1. 添加适当分隔 2. 插入资源链接 3. 添加作者信息和互动引导 4. 输出完整 Markdown",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "final_article": {
+                "type": "string",
+                "description": "最终文章 Markdown"
+            },
+            "word_count": {
+                "type": "integer",
+                "description": "总字数"
+            },
+            "metadata": {
+                "type": "object",
+                "properties": {
+                    "title": "string",
+                    "reading_time": "string",
+                    "tags": "array"
+                }
+            }
+        }
+    },
+    "article_template": {
+        "structure": [
+            "# {title}",
+            "",
+            "{hook}",
+            "",
+            "---",
+            "",
+            "## 问题出在哪？",
+            "",
+            "{problem}",
+            "",
+            "---",
+            "",
+            "## 解决方案",
+            "",
+            "{solution}",
+            "",
+            "---",
+            "",
+            "## 行动起来",
+            "",
+            "{cta}",
+            "",
+            "---",
+            "",
+            "### 资源链接",
+            "",
+            "{resources}",
+            "",
+            "---",
+            "",
+            "**如果觉得有用，点个「在看」支持一下吧！**",
+            "",
+            "有问题欢迎留言交流 👇"
+        ]
+    },
+    "closing_elements": {
+        "互动引导": "点赞、在看、留言、转发",
+        "作者署名": "作者：{author}\n公众号：{account}",
+        "关注引导": "关注公众号，获取更多{领域}干货"
+    }
+}

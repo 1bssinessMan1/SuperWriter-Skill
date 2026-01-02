@@ -1,0 +1,72 @@
+{
+    "intent": "write_problem_section",
+    "description": "撰写问题深化章节，建立读者共鸣",
+    "category": "阶段2-内容生成",
+    "priority": 4,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "pain_points"
+        ],
+        "properties": {
+            "pain_points": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "痛点列表"
+            },
+            "target_audience": {
+                "type": "string",
+                "description": "目标受众"
+            },
+            "tone": {
+                "type": "string",
+                "default": "口语化"
+            },
+            "include_data": {
+                "type": "boolean",
+                "default": true,
+                "description": "是否插入数据对比"
+            }
+        }
+    },
+    "example_prompt": "基于痛点「{pain_points}」，撰写问题深化章节。要求：1. 400-600字 2. 每段 ≤3 句 3. 使用场景描述建立共鸣 4. 插入数据佐证 5. 口语化表达",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "problem_content": {
+                "type": "string",
+                "description": "问题章节正文"
+            },
+            "subheadings": {
+                "type": "array",
+                "description": "小标题列表"
+            }
+        }
+    },
+    "writing_techniques": {
+        "scene_description": {
+            "template": "想象一下，你正在{场景}，突然{问题发生}...",
+            "purpose": "让读者代入"
+        },
+        "data_contrast": {
+            "template": "调查显示，{X%}的人都遇到过这个问题。",
+            "purpose": "建立普遍性"
+        },
+        "emotional_resonance": {
+            "template": "是不是很熟悉？{情感描述}",
+            "purpose": "触发情感共鸣"
+        },
+        "escalation": {
+            "template": "更可怕的是，如果不解决，{后果}...",
+            "purpose": "制造紧迫感"
+        }
+    },
+    "口语化示例": [
+        "老金我测了一周，愣是没触发过",
+        "说白了，就是太贵了",
+        "你说气不气人？",
+        "这谁顶得住啊"
+    ]
+}

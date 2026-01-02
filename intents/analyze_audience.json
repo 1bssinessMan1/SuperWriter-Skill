@@ -1,0 +1,67 @@
+{
+    "intent": "analyze_audience",
+    "description": "分析目标受众痛点，挖掘爆款文章的核心切入点",
+    "category": "阶段1-需求分析",
+    "priority": 1,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "topic",
+            "target_audience"
+        ],
+        "properties": {
+            "topic": {
+                "type": "string",
+                "description": "文章主题"
+            },
+            "target_audience": {
+                "type": "string",
+                "description": "目标受众描述"
+            },
+            "pain_points_hint": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "已知的痛点提示（可选）"
+            }
+        }
+    },
+    "example_prompt": "分析目标受众「{target_audience}」在「{topic}」领域的核心痛点。输出：1. 主要痛点列表（按严重程度排序）2. 情感触发点 3. 解决方案期望",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "pain_points": {
+                "type": "array",
+                "description": "痛点列表"
+            },
+            "emotional_triggers": {
+                "type": "array",
+                "description": "情感触发点"
+            },
+            "solution_expectations": {
+                "type": "array",
+                "description": "解决方案期望"
+            },
+            "explosive_angle": {
+                "type": "string",
+                "description": "推荐的爆款切入角度"
+            }
+        }
+    },
+    "analysis_framework": {
+        "pain_point_categories": [
+            "成本痛点（钱花太多）",
+            "效率痛点（时间浪费）",
+            "认知痛点（不知道怎么做）",
+            "情感痛点（焦虑、恐惧）",
+            "社交痛点（被落下、被淘汰）"
+        ],
+        "depth_questions": [
+            "用户最常抱怨什么？",
+            "用户在哪个环节最容易放弃？",
+            "用户愿意为什么付费？",
+            "用户最羡慕别人什么？"
+        ]
+    }
+}

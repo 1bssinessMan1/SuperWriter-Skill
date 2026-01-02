@@ -1,0 +1,106 @@
+{
+    "intent": "generate_outline",
+    "description": "生成爆款文章大纲，采用 Hook → Problem → Solution → CTA 结构",
+    "category": "阶段1-需求分析",
+    "priority": 2,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "topic",
+            "pain_points"
+        ],
+        "properties": {
+            "topic": {
+                "type": "string",
+                "description": "文章主题"
+            },
+            "pain_points": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "痛点列表"
+            },
+            "solution_key_points": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "解决方案要点"
+            },
+            "word_count": {
+                "type": "integer",
+                "default": 2000,
+                "description": "目标字数"
+            }
+        }
+    },
+    "example_prompt": "基于主题「{topic}」和痛点「{pain_points}」，生成爆款文章大纲。要求：1. Hook 部分制造悬念 2. Problem 部分深化痛点 3. Solution 部分给出方法论 4. CTA 部分引导行动",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "title_options": {
+                "type": "array",
+                "description": "3个备选标题（含数字反差）"
+            },
+            "hook": {
+                "type": "object",
+                "properties": {
+                    "type": "悬念/反常识/故事/数据",
+                    "content_hint": "开篇内容提示"
+                }
+            },
+            "problem_sections": {
+                "type": "array",
+                "description": "问题章节列表"
+            },
+            "solution_sections": {
+                "type": "array",
+                "description": "解决方案章节列表"
+            },
+            "cta": {
+                "type": "object",
+                "description": "行动号召设计"
+            }
+        }
+    },
+    "structure_template": {
+        "hook": {
+            "word_count": "100-150字",
+            "purpose": "制造悬念，引发好奇",
+            "techniques": [
+                "讲故事",
+                "抛数据",
+                "制造反差",
+                "提问题"
+            ]
+        },
+        "problem": {
+            "word_count": "400-600字",
+            "purpose": "深化痛点，建立共鸣",
+            "techniques": [
+                "场景描述",
+                "数据佐证",
+                "情感共鸣"
+            ]
+        },
+        "solution": {
+            "word_count": "800-1200字",
+            "purpose": "提供价值，建立信任",
+            "techniques": [
+                "分步骤",
+                "举案例",
+                "给工具"
+            ]
+        },
+        "cta": {
+            "word_count": "100-200字",
+            "purpose": "引导行动，促进转化",
+            "techniques": [
+                "紧迫感",
+                "简单化",
+                "承诺收益"
+            ]
+        }
+    }
+}

@@ -1,0 +1,79 @@
+{
+    "intent": "write_solution_section",
+    "description": "撰写解决方案章节，提供具体方法论和技术细节",
+    "category": "阶段2-内容生成",
+    "priority": 5,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "solution_points"
+        ],
+        "properties": {
+            "solution_points": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "解决方案要点"
+            },
+            "include_code": {
+                "type": "boolean",
+                "default": false,
+                "description": "是否包含代码示例"
+            },
+            "include_data_comparison": {
+                "type": "boolean",
+                "default": true,
+                "description": "是否包含数据对比"
+            },
+            "step_by_step": {
+                "type": "boolean",
+                "default": true,
+                "description": "是否分步骤讲解"
+            }
+        }
+    },
+    "example_prompt": "基于解决方案要点「{solution_points}」，撰写解决方案章节。要求：1. 800-1200字 2. 分步骤讲解 3. 每个步骤配示例 4. 插入数据对比 5. 技术细节（如有代码配置）",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "solution_content": {
+                "type": "string",
+                "description": "解决方案章节正文"
+            },
+            "steps": {
+                "type": "array",
+                "description": "步骤列表"
+            },
+            "code_snippets": {
+                "type": "array",
+                "description": "代码片段（如有）"
+            }
+        }
+    },
+    "writing_techniques": {
+        "step_format": {
+            "template": "### 第{N}步：{步骤标题}\n\n{步骤内容}\n\n> 💡 小提示：{实用建议}",
+            "purpose": "清晰可操作"
+        },
+        "data_comparison": {
+            "template": "对比一下：\n- 方案A：{成本/效果}\n- 方案B：{成本/效果}\n\n差距一目了然。",
+            "example": "全用Opus成本$0.175，组合仅$0.056，省了67%！"
+        },
+        "code_block": {
+            "template": "```bash\nexport ANTHROPIC_API_KEY=\"sk-xxx\"\n```",
+            "purpose": "可直接复制使用"
+        },
+        "case_study": {
+            "template": "拿我自己举例，{具体案例}...",
+            "purpose": "增加可信度"
+        }
+    },
+    "modular_sections": [
+        "原理解释（为什么这样做）",
+        "准备工作（需要什么）",
+        "操作步骤（怎么做）",
+        "效果展示（做完后怎样）",
+        "常见问题（可能遇到什么）"
+    ]
+}

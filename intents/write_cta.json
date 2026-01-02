@@ -1,0 +1,77 @@
+{
+    "intent": "write_cta",
+    "description": "撰写行动号召（Call to Action），引导读者采取行动",
+    "category": "阶段2-内容生成",
+    "priority": 6,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "action_goal"
+        ],
+        "properties": {
+            "action_goal": {
+                "type": "string",
+                "description": "期望读者采取的行动"
+            },
+            "urgency_level": {
+                "type": "enum",
+                "values": [
+                    "低",
+                    "中",
+                    "高"
+                ],
+                "default": "中",
+                "description": "紧迫感程度"
+            },
+            "benefit_promise": {
+                "type": "string",
+                "description": "承诺的收益"
+            },
+            "resources": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "资源链接列表"
+            }
+        }
+    },
+    "example_prompt": "撰写行动号召，目标是让读者「{action_goal}」。要求：1. 100-200字 2. 制造紧迫感 3. 简化行动步骤 4. 明确收益承诺",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "cta_content": {
+                "type": "string",
+                "description": "CTA 正文内容"
+            },
+            "action_steps": {
+                "type": "array",
+                "description": "简化的行动步骤"
+            }
+        }
+    },
+    "cta_templates": {
+        "紧迫感": {
+            "template": "这个周末就开始！不用等，现在就能上手。",
+            "trigger": "时间限制"
+        },
+        "简单化": {
+            "template": "只需要3步：\n1. xxx\n2. xxx\n3. xxx\n\n是不是比想象中简单？",
+            "trigger": "降低门槛"
+        },
+        "收益承诺": {
+            "template": "坚持一周，你会发现{具体收益}。我打赌。",
+            "trigger": "明确预期"
+        },
+        "社交证明": {
+            "template": "已经有{X}人用这个方法成功了，下一个就是你。",
+            "trigger": "从众心理"
+        }
+    },
+    "closing_formulas": [
+        "行动起来，{美好愿景}就在不远处。",
+        "别再犹豫了，{解决痛点}的机会就在眼前。",
+        "这个周末就开始！",
+        "收藏≠学会，动手才是王道。"
+    ]
+}

@@ -1,0 +1,123 @@
+{
+    "name": "full_article_workflow",
+    "description": "完整爆款文章写作工作流 - 四阶段自动化",
+    "version": "1.0.0",
+    "stages": [
+        {
+            "stage": 1,
+            "name": "需求分析",
+            "intents": [
+                {
+                    "order": 1,
+                    "intent": "analyze_audience",
+                    "description": "分析目标受众痛点",
+                    "required": true
+                },
+                {
+                    "order": 2,
+                    "intent": "generate_outline",
+                    "description": "生成文章大纲",
+                    "required": true,
+                    "depends_on": [
+                        "analyze_audience"
+                    ]
+                }
+            ]
+        },
+        {
+            "stage": 2,
+            "name": "内容生成",
+            "intents": [
+                {
+                    "order": 3,
+                    "intent": "write_hook",
+                    "description": "撰写开篇 Hook",
+                    "required": true,
+                    "depends_on": [
+                        "generate_outline"
+                    ]
+                },
+                {
+                    "order": 4,
+                    "intent": "write_problem_section",
+                    "description": "撰写问题章节",
+                    "required": true,
+                    "depends_on": [
+                        "generate_outline"
+                    ]
+                },
+                {
+                    "order": 5,
+                    "intent": "write_solution_section",
+                    "description": "撰写解决方案章节",
+                    "required": true,
+                    "depends_on": [
+                        "generate_outline"
+                    ]
+                },
+                {
+                    "order": 6,
+                    "intent": "write_cta",
+                    "description": "撰写行动号召",
+                    "required": true,
+                    "depends_on": [
+                        "write_solution_section"
+                    ]
+                }
+            ]
+        },
+        {
+            "stage": 3,
+            "name": "质量审查",
+            "intents": [
+                {
+                    "order": 7,
+                    "intent": "review_accuracy",
+                    "description": "审查技术准确性",
+                    "required": true,
+                    "depends_on": [
+                        "write_hook",
+                        "write_problem_section",
+                        "write_solution_section",
+                        "write_cta"
+                    ]
+                },
+                {
+                    "order": 8,
+                    "intent": "review_readability",
+                    "description": "审查可读性",
+                    "required": true,
+                    "depends_on": [
+                        "review_accuracy"
+                    ]
+                }
+            ]
+        },
+        {
+            "stage": 4,
+            "name": "整合输出",
+            "intents": [
+                {
+                    "order": 9,
+                    "intent": "finalize_article",
+                    "description": "生成最终文章",
+                    "required": true,
+                    "depends_on": [
+                        "review_readability"
+                    ]
+                }
+            ]
+        }
+    ],
+    "execution_options": {
+        "allow_stage_skip": false,
+        "auto_review": true,
+        "output_format": "markdown"
+    },
+    "input_mapping": {
+        "topic": "传递到所有阶段",
+        "target_audience": "传递到 analyze_audience, write_problem_section",
+        "tone": "传递到 write_* 系列 intent",
+        "word_count": "传递到 generate_outline"
+    }
+}

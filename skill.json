@@ -1,0 +1,117 @@
+{
+    "name": "SuperWriter Skill",
+    "version": "1.0.0",
+    "description": "公众号爆款文章写作工作流 - 四阶段确保文章质量和传播效果",
+    "author": "Your Name",
+    "license": "MIT",
+    "intents": [
+        "analyze_audience",
+        "generate_outline",
+        "write_hook",
+        "write_problem_section",
+        "write_solution_section",
+        "write_cta",
+        "review_accuracy",
+        "review_readability",
+        "finalize_article"
+    ],
+    "workflow_stages": {
+        "stage1_analysis": {
+            "name": "需求分析",
+            "description": "分析目标受众痛点，确定爆款元素，输出大纲框架",
+            "intents": [
+                "analyze_audience",
+                "generate_outline"
+            ]
+        },
+        "stage2_generation": {
+            "name": "内容生成",
+            "description": "根据大纲生成正文，口语化表达 + 数据对比 + 技术细节",
+            "intents": [
+                "write_hook",
+                "write_problem_section",
+                "write_solution_section",
+                "write_cta"
+            ]
+        },
+        "stage3_review": {
+            "name": "质量审查",
+            "description": "检查技术准确性，验证风险提示，优化可读性",
+            "intents": [
+                "review_accuracy",
+                "review_readability"
+            ]
+        },
+        "stage4_output": {
+            "name": "整合输出",
+            "description": "插入行动号召，添加资源链接，生成最终 Markdown",
+            "intents": [
+                "finalize_article"
+            ]
+        }
+    },
+    "common_parameters": {
+        "topic": {
+            "type": "string",
+            "description": "文章主题",
+            "required": true
+        },
+        "target_audience": {
+            "type": "string",
+            "description": "目标受众",
+            "required": true
+        },
+        "tone": {
+            "type": "enum",
+            "values": [
+                "口语化",
+                "专业",
+                "幽默",
+                "严肃"
+            ],
+            "default": "口语化",
+            "description": "文章语气风格"
+        },
+        "word_count": {
+            "type": "integer",
+            "default": 2000,
+            "description": "目标字数"
+        },
+        "platform": {
+            "type": "enum",
+            "values": [
+                "微信公众号",
+                "知乎",
+                "小红书",
+                "头条号"
+            ],
+            "default": "微信公众号",
+            "description": "发布平台"
+        }
+    },
+    "output_standard": {
+        "status": "success | fail",
+        "human_readable": "markdown 格式的可读说明",
+        "artifacts": {
+            "outline": "文章大纲",
+            "draft": "初稿内容",
+            "final_article": "最终文章",
+            "metadata": "文章元数据"
+        }
+    },
+    "explosive_elements": {
+        "title_formulas": [
+            "数字反差：「X小时省Y%成本」",
+            "痛点直击：「为什么你的XX总是失败」",
+            "悬念引导：「我发现了一个秘密」",
+            "权威背书：「XX专家都在用的方法」"
+        ],
+        "structure": "Hook → Problem → Solution → CTA",
+        "writing_style": [
+            "口语化表达",
+            "数据对比",
+            "每段 ≤3 句",
+            "小标题分隔"
+        ]
+    }
+}
